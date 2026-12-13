@@ -234,6 +234,16 @@ Set item description.
   * **cdata** (*bool*) – whether or not rich html is included. Ex. `<a>`, `<p>`, `<li>`, etc.
   * **index** (*int*) – (optional) index of post; defaults to last created.
 
+<a id="feedwriter.feed.Feed.item_author"></a>
+
+#### item_author(text: str, index: int = -1)
+
+Set email address of the author of the item.
+
+* **Parameters:**
+  * **text** (*string*) – email address.
+  * **index** (*int*) – (optional) index of post; defaults to last created.
+
 <a id="feedwriter.feed.Feed.item_enclosure"></a>
 
 #### item_enclosure(url: str, file_size: int, type: str, index: int = -1)
@@ -266,6 +276,18 @@ Set date of the post’s release.
   * **date** (*string* *or* *datetime object*) – 
 
     Either a string of date following the [RFC 2822 specification](https://datatracker.ietf.org/doc/html/rfc2822#section-3.3) exactly, or datetime object with optional tzinfo (assumes utc).
+  * **index** (*int*) – (optional) index of post; defaults to last created.
+
+<a id="feedwriter.feed.Feed.item_source"></a>
+
+#### item_source(url: str, text: str, index: int = -1)
+
+Set source of
+Set the url of the rss channel where the item originated from.
+
+* **Parameters:**
+  * **url** (*string*) – url pointing to source.
+  * **text** (*string*) – name of source.
   * **index** (*int*) – (optional) index of post; defaults to last created.
 
 <a id="feedwriter.feed.Feed.item"></a>

@@ -351,6 +351,17 @@ class Feed:
         else:
             self.item_tag("description", _escape(text), index=index)
 
+    def item_author(self, text: str, index: int = -1):
+        """
+        Set email address of the author of the item.
+
+        :param text: email address.
+        :type text: string
+        :param index: (optional) index of post; defaults to last created.
+        :type index: int
+        """
+        self.item_tag("author", text, index=index)
+
     def item_enclosure(self, url: str, file_size: int, type: str, index: int = -1):
         """
         Describe a media object attatched to the item.
@@ -403,6 +414,20 @@ class Feed:
                 date_str = date.strftime("%a, %d %b %Y %H:%M:%S +0000")  # assume utc
             self.item_tag("pubdate", date_str, index=index)
 
+    def item_source(self, url: str, text: str, index: int = -1):
+        """
+        Set source of
+        Set the url of the rss channel where the item originated from.
+
+        :param url: url pointing to source.
+        :type url: string
+        :param text: name of source.
+        :type text: string
+        :param index: (optional) index of post; defaults to last created.
+        :type index: int
+        """
+        self.item_tag("source", text, url=quote(url, safe="/:"), index=index)
+
     def item(self, **kwargs):
         """
         Add a new item, using optional keyword arguments to add tags. Each parameter is calling a specific item tag function with ``item_{keyword}`` format.
@@ -426,7 +451,9 @@ class Feed:
             "title": self.item_title,
             "link": self.item_link,
             "description": self.item_description,
+            "author": self.item_author,
             "enclosure": self.item_enclosure,
+            "source": self.item_source,
             "guid": self.item_guid,
             "date": self.item_date,
         }

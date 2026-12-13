@@ -154,6 +154,20 @@ from feedwriter import Feed
         #     "(Monday, Tuesday)",
         #     None,
         # ),
+        (
+            "item",
+            {"author": "mail@example.com"},
+            "./channel/item/author",
+            "mail@example.com",
+            None,
+        ),
+        (
+            "item",
+            {"source": ("example.com", "Example")},
+            "./channel/item/source",
+            "Example",
+            {"url": "example.com"},
+        ),
     ],
 )
 def test_function(

@@ -34,7 +34,7 @@ jobs:
         run: |
           set -e
           cd $GITHUB_WORKSPACE/${{github.repository}}.wiki
-          cp -r $GITHUB_WORKSPACE/docs/build/* .
+          cp -r $GITHUB_WORKSPACE/docs/build/markdown* .
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions"
           git add .

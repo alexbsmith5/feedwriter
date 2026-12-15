@@ -25,8 +25,17 @@ jobs:
           pip install -r requirements-docs.txt
       - name: Build docs
         run: sphinx-build -M markdown docs/source docs/build
-      - name: Commit documentation
-        uses: stefanzweifel/git-auto-commit-action@v7
+      - name: Checkout Wiki
+        uses: actions/checkout@v4
         with:
-          commit_message: "Auto-generate documentation"
-          file_pattern: "docs/build/markdown/*"
+          repository: ${{github.repository}}.wiki
+          path: ${{github.repository}}.wiki
+      - name: Push to wiki
+        run: |
+          set -e
+          cd $GITHUB_WORKSPACE/${{github.repository}}.wiki
+          cp -r $GITHUB_WORKSPACE/${{github.repository}}/docs/build/* .
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Actions"
+          git add .
+          git diff-index --quiet HEAD || git commit -m "Generate documentation" && git push

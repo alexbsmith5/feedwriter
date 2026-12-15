@@ -18,6 +18,9 @@ markdown_anchor_sections = True
 autodoc_member_order = "bysource"
 autoclass_content = "init"
 
+# use Home.rst instead of index.rst
+root_doc = "Home"
+
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 

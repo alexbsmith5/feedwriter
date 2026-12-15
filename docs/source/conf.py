@@ -18,7 +18,6 @@ markdown_anchor_sections = True
 autodoc_member_order = "bysource"
 autoclass_content = "init"
 
-# use Home.rst instead of index.rst
 root_doc = "PodcastFeed Class"
 
 # -- Options for HTML output -------------------------------------------------

@@ -14,13 +14,14 @@ extensions = [
 # sphinx_markdown_builder
 markdown_anchor_signatures = True
 markdown_anchor_sections = True
-markdown_http_base = ""
+markdown_flavor = "github"
+markdown_http_base = "."
 markdown_uri_doc_suffix = ""
 
 autodoc_member_order = "bysource"
 autoclass_content = "init"
 
-root_doc = "PodcastFeed Class"
+root_doc = "_Sidebar"
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output

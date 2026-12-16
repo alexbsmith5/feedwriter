@@ -2,7 +2,7 @@
    :maxdepth: 2
    :caption: Contents:
 
-   PodcastFeed Class
-   Feed Class
+   PodcastFeed
+   Feed
 
-   Podcast Tags Guide
+   Podcast_Tags

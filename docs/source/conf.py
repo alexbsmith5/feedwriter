@@ -14,6 +14,7 @@ extensions = [
 # sphinx_markdown_builder
 markdown_anchor_signatures = True
 markdown_anchor_sections = True
+markdown_http_base = "."
 
 autodoc_member_order = "bysource"
 autoclass_content = "init"

@@ -453,9 +453,9 @@ class Feed:
             "description": self.item_description,
             "author": self.item_author,
             "enclosure": self.item_enclosure,
-            "source": self.item_source,
             "guid": self.item_guid,
             "date": self.item_date,
+            "source": self.item_source,
         }
 
         self._parse_kwargs(func_map, **kwargs)

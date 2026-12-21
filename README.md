@@ -20,14 +20,9 @@ This library has functions which are supported on the following podcast players:
 
 ## Documentation
 
-Documentation is found [here](docs/build/markdown/index.md).
+Documentation is found [on the wiki](https://github.com/alexbsmith5/feedwriter/wiki).
 
-I would recommend starting with the [quickstart](#quickstart), and from there going to the [tags page](docs/build/markdown/tags.md) to find the functions for a specific tag.
-
-For more information on the `PodcastFeed` and `Feed` classes, you can find their respective API documentation below:
-
-- [`PodcastFeed`](docs/build/markdown/podcastfeed_api.md)
-- [`Feed`](docs/build/markdown/feed_api.md)
+For podcast feeds, start with the [quickstart guide](#quickstart). To find the functions for specific tags, and which are required, recommended, or situational, go to the [Podcast Tags page](https://github.com/alexbsmith5/feedwriter/wiki/Podcast_Tags).
 
 ## Quickstart
 
@@ -37,7 +32,7 @@ Install `feedwriter` from [pypi](https://pypi.org/project/feedwriter/).
 pip install feedwriter
 ```
 
-Below is a code snippet with a simple example of how to use the library. The comments should serve as a short explanation of what is being run.
+Below is a code snippet with a simple example of how to use the library to create a podcast feed.
 
 ```python
 # import class from library

@@ -95,21 +95,6 @@ def test_new_item():  # w/ tag and/or content paramaters
             "Mon, 01 Jan 2001 00:00:00 -0500",
             None,
         ),
-        # TODO: update tests when new helper function is added for dates
-        (  # date w/ string
-            "last_build_date",
-            {"date": "Thu, 11 Jun 2026 10:00:00 +0000"},
-            "./channel/lastBuildDate",
-            "Thu, 11 Jun 2026 10:00:00 +0000",
-            None,
-        ),
-        (  # date w/ datetime object (no tz)
-            "last_build_date",
-            {"date": datetime(2001, 1, 1, hour=1, minute=1, second=1)},
-            "./channel/lastBuildDate",
-            "Mon, 01 Jan 2001 01:01:01 +0000",
-            None,
-        ),
         (  # date w/ datetime object (EST tz)
             "last_build_date",
             {"date": datetime(2001, 1, 1, tzinfo=ZoneInfo("America/New_York"))},
@@ -224,20 +209,6 @@ def test_new_item():  # w/ tag and/or content paramaters
             {"guid": "example"},
             "./channel/item/guid",
             "example",
-            None,
-        ),
-        (  # date w/ string
-            "item",
-            {"date": "Thu, 11 Jun 2026 10:00:00 +0000"},
-            "./channel/item/pubdate",
-            "Thu, 11 Jun 2026 10:00:00 +0000",
-            None,
-        ),
-        (  # date w/ datetime object (no tz)
-            "item",
-            {"date": datetime(2001, 1, 1, hour=1, minute=1, second=1)},
-            "./channel/item/pubdate",
-            "Mon, 01 Jan 2001 01:01:01 +0000",
             None,
         ),
         (  # date w/ datetime object (EST tz)

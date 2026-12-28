@@ -422,14 +422,7 @@ class Feed:
         :param index: (optional) index of post; defaults to last created.
         :type index: int
         """
-        if isinstance(date, str):
-            self.item_tag("pubdate", date, index=index)
-        else:  # if datetime object
-            if date.tzinfo is not None:
-                date_str = date.strftime("%a, %d %b %Y %H:%M:%S %z")
-            else:
-                date_str = date.strftime("%a, %d %b %Y %H:%M:%S +0000")  # assume utc
-            self.item_tag("pubdate", date_str, index=index)
+        self.item_tag("pubdate", self._date_format(date), index=index)
 
     def item_source(self, url: str, text: str, index: int = -1):
         """

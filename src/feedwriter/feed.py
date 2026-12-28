@@ -88,6 +88,23 @@ class Feed:
         """
         return self._tag(index, tag, content, **kwargs)
 
+    def get_post_index(self, title: str) -> int:
+        """
+        Find the index of an item from the title.
+
+        :param title: exact title of the item.
+        :type title: string
+        :return: Index number of post if found, ``-1`` if not found.
+        :rtype: int
+        """
+        index = 0
+        for index, item in enumerate(self.root.findall(".//item")):
+            title_element = item.find("title")
+            if title_element is not None and title_element.text == title:
+                return index
+            index += 1
+        return -1  # if title not found return -1 index
+
     def new_item(
         self, tag: str | None = None, content: str | None = None, **kwargs: str
     ):

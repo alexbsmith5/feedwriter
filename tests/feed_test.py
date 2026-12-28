@@ -6,6 +6,15 @@ import pytest
 from feedwriter import Feed
 
 
+def test_get_post_index():
+    feed = Feed()
+    feed.item(title="lorem")
+    feed.item(title="ipsum")
+    assert feed.get_post_index("lorem") == 0
+    assert feed.get_post_index("ipsum") == 1
+    assert feed.get_post_index("dolor") == -1
+
+
 @pytest.mark.parametrize(
     "func_name, func_kwargs, xpath, expected_text, expected_attrib",
     [

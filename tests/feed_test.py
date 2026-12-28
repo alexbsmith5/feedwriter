@@ -15,6 +15,14 @@ def test_get_post_index():
     assert feed.get_post_index("dolor") == -1
 
 
+def test_new_item():  # w/ tag and/or content paramaters
+    feed = Feed()
+    feed.new_item("title", "lorem")
+    feed.new_item("description", None)
+    assert feed.item_list[0].findtext("title") == "lorem"
+    assert feed.item_list[1].findtext("description") == ""
+
+
 @pytest.mark.parametrize(
     "func_name, func_kwargs, xpath, expected_text, expected_attrib",
     [

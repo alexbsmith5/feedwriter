@@ -20,7 +20,9 @@ def podcast_feed() -> PodcastFeed:
 
 
 # return element given xpath
-def _get_xml_element(rss_feed: Feed, xpath: str, tmp_path: Path) -> ET.Element | None:
+def _get_xml_element(
+    rss_feed: Feed, xpath: str, tmp_path: Path
+) -> list[ET.Element] | None:
     # write tmp_file
     tmp_file = tmp_path / "feed.xml"
     rss_feed.write(tmp_file)
@@ -38,7 +40,7 @@ def _get_xml_element(rss_feed: Feed, xpath: str, tmp_path: Path) -> ET.Element |
     }
 
     # return element (if found)
-    return root.find(xpath, namespaces)
+    return root.findall(xpath, namespaces)
 
 
 @pytest.fixture
@@ -59,11 +61,19 @@ def assert_xml(tmp_path: Path):
             mapped_func(*func_kwargs)
 
         # check if element exists
-        element: ET.Element | None = _get_xml_element(rss_feed, xpath, tmp_path)
-        assert element is not None, f"Element {xpath} is not found in the XML output."
+        elements: list[ET.Element] | None = _get_xml_element(rss_feed, xpath, tmp_path)
+        assert elements is not None, f"Element {xpath} is not found in the XML output."
+        element = elements[0]
 
         # check expected content
-        if expected_text is not None:
+        if isinstance(expected_text, list):
+            # check every matching element (if returning list of elements)
+            texts = [e.text for e in elements]
+            assert (
+                texts == expected_text
+            ), f"Expected {element.tag} elements to contain {expected_text}, got {texts}"
+        elif expected_text is not None:
+            # check first match (if not list)
             assert (
                 element.text == expected_text
             ), f"Expected {element.tag} to contain {expected_text}, got {element.text}."

@@ -141,20 +141,18 @@ from feedwriter import Feed
         ),
         (
             "skip_hours",
-            {(0, 1, 2, 3)},
+            (0, 1, 2, 3),
             "./channel/skipHours/hour",
-            "(0, 1, 2, 3)",
+            ["0", "1", "2", "3"],
             None,
         ),
-        # TODO: skip_days function
-        # (
-        #     "skip_days",
-        #     {("Monday", "Tuesday")},
-        #     "./channel/skipDays/day",
-        #     "(Monday, Tuesday)",
-        #     None,
-        # ),
-        # item tags
+        (
+            "skip_days",
+            ("Saturday", "Sunday"),
+            "./channel/skipDays/day",
+            ["Saturday", "Sunday"],
+            None,
+        ),
         (
             "item",
             {"title": "Lorem Ipsum"},

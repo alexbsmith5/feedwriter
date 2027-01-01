@@ -12,6 +12,7 @@ author = "Alex Smith"
 
 extensions = [
     "sphinx.ext.autodoc",
+    "myst_parser",
 ]
 
 # furo

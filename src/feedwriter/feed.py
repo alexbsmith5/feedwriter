@@ -12,7 +12,6 @@ class Feed:
         Create Feed class.
 
         :param namespaces: (optional) dictionary with namespace and it's url.
-        :type namespaces: dict[str, str]
         """
         xml_declaration = {"version": "2.0"}
         if namespaces is not None:
@@ -63,11 +62,8 @@ class Feed:
         Create element in channel tag.
 
         :param tag: name of the element.
-        :type tag: string
         :param content: (optional) value enclosed in between the start and end of the element.
-        :type content: string
         :param kwargs: (optional) name-value pair in the element.
-        :type kwargs: string
         """
         return self._tag(None, tag, content, **kwargs)
 
@@ -78,13 +74,9 @@ class Feed:
         Create element in already exisisting item tag.
 
         :param tag: name of the element.
-        :type tag: string
         :param content: (optional) value enclosed in between the start and end of the element.
-        :type content: string
         :param index: (optional) index of item; defaults to last created.
-        :type index: int
         :param kwargs: (optional) name-value pair in the element.
-        :type kwargs: string
         """
         return self._tag(index, tag, content, **kwargs)
 
@@ -93,7 +85,6 @@ class Feed:
         Find the index of an item from the title.
 
         :param title: exact title of the item.
-        :type title: string
         :return: Index number of post if found, ``-1`` if not found.
         :rtype: int
         """
@@ -112,13 +103,9 @@ class Feed:
         Create new item item tag and optionally add one element.
 
         :param tag: (optional) name of the element.
-        :type tag: string
         :param content: (optional) value enclosed in between the start and end of the element.
-        :type content: string
         :param index: (optional) index of item; defaults to last created.
-        :type index: int
         :param kwargs: (optional) name-value pair in the element.
-        :type kwargs: string
         """
         self.item_list.append(ET.SubElement(self.channel, "item"))
         if tag is not None:
@@ -139,9 +126,7 @@ class Feed:
         """
         Parse kwargs and run function if in map
         :param func_map: map of names and functions.
-        :type func_map: dict[str, func]
         :param kwargs: arguments from function call.
-        :type kwargs: dict
         """
         for func, value in kwargs.items():
             if func in func_map:
@@ -156,7 +141,6 @@ class Feed:
         Write tree to .xml file.
 
         :param path: location of output file.
-        :type path: path object or string
         """
         self.tree = ET.ElementTree(self.root)
         self.tree.write(path, xml_declaration=True, encoding="UTF-8")
@@ -170,7 +154,6 @@ class Feed:
         Set title.
 
         :param text: title.
-        :type text: string
         """
         self.channel_tag("title", text)
 
@@ -179,7 +162,6 @@ class Feed:
         Set link to show's external website.
 
         :param url: url pointing to a website.
-        :type url: string
         """
         self.channel_tag("link", quote(url, safe="/:"))
 
@@ -188,9 +170,7 @@ class Feed:
         Set description.
 
         :param text: description.
-        :type text: string
         :param cdata: whether or not rich html is included. Ex. ``<a>``, ``<p>``, ``<li>``, etc.
-        :type cdata: bool
         """
         if cdata:
             self.channel_tag("description", f"<![CDATA[ {text} ]]>")
@@ -202,7 +182,6 @@ class Feed:
         Set show language.
 
         :param text: language from the `ISO 639 <https://www.loc.gov/standards/iso639-2/php/code_list.php>`_ specification.
-        :type text: string
         """
         self.channel_tag("language", text)
 
@@ -211,7 +190,6 @@ class Feed:
         Set show copyright information.
 
         :param text: copyright information.
-        :type text: string
         """
         self.channel_tag("copyright", _escape(text))
 
@@ -222,7 +200,6 @@ class Feed:
         Example: betty@herald.com (Betty Guernsey)
 
         :param text: email address w/ accompanying text.
-        :type text: string
         """
         self.channel_tag("webMaster", text)
 
@@ -231,7 +208,6 @@ class Feed:
         Set date of last publication.
 
         :param date: Either a string of date following the `RFC 2822 specification <https://datatracker.ietf.org/doc/html/rfc2822#section-3.3>`_ exactly, or datetime object with optional tzinfo (assumes utc).
-        :type date: string or datetime object
         :param index: (optional) index of post; defaults to last created.
         """
         self.channel_tag("pubDate", self._date_format(date))
@@ -241,7 +217,6 @@ class Feed:
         Set date of last time content was changed.
 
         :param date: Either a string of date following the `RFC 2822 specification <https://datatracker.ietf.org/doc/html/rfc2822#section-3.3>`_ exactly, or datetime object with optional tzinfo (assumes utc).
-        :type date: string or datetime object
         :param index: (optional) index of post; defaults to last created.
         """
         self.channel_tag("lastBuildDate", self._date_format(date))
@@ -251,7 +226,6 @@ class Feed:
         Set category of channel.
 
         :param category: category name.
-        :type category: string
         """
         self.channel_tag("category", text)
 
@@ -260,7 +234,6 @@ class Feed:
         Set url of rss generator website.
 
         :param url: url pointing to rss generator website.
-        :type url: string
         """
         self.channel_tag("generator", quote(url, safe="/:"))
 
@@ -269,7 +242,6 @@ class Feed:
         Set url that points to RSS specification.
 
         :param url: url pointing to the RSS specification.
-        :type url: string
         """
         self.channel_tag("docs", quote(url, safe="/:"))
 
@@ -280,15 +252,10 @@ class Feed:
         Declare a web service that supports the `RSSCloud API <https://www.rssboard.org/rsscloud-interface>`_. Allows notifications of changes
 
         :param domain: url of web service.
-        :type domain: string
         :param port: port of web service.
-        :type port: int
         :param path: page of web service.
-        :type path: string
         :param registerProcedure: name of procedure the cloud shoud call on an update.
-        :type registerProcedure: string
         :param protocol: type of web service ("XML-RPC", "soap", or "http-post" for REST).
-        :type protocol: string
         """
         self.channel_tag(
             "cloud",
@@ -304,7 +271,6 @@ class Feed:
         Set number of minutes a channel can be cached before refreshing from source
 
         :param num: number of minutes
-        :type num: int
         """
         self.channel_tag("ttl", str(num))
 
@@ -314,11 +280,8 @@ class Feed:
         Set image that can be displayed with the channel.
 
         :param url: url pointing to a ``.gif``, ``.jpg``, or ``.png``.
-        :type url: string
         :param title: name of the image (should be the same as the <title> channel tag).
-        :type title: string
         :param link: url of the site (should be the same as the <link> channel tag).
-        :type link: string
         """
         image_tag = self.channel_tag("image")
         self._tag(image_tag, "url", url)
@@ -333,7 +296,6 @@ class Feed:
         Set hours of the day (GMT) where aggregators should skip updating the feed.
 
         :param \*hours: pass in number for hour, each 0-23.
-        :type \*hours: int
         """
         hours_tag = self.channel_tag("skipHours")
         for hour in hours:
@@ -345,7 +307,6 @@ class Feed:
         Set days of the week where aggregators should skip updating the feed.
 
         :param \*text: pass in days of week, each \"Monday\", \"Tuesday\", etc.
-        :type \*text: str
         """
 
         days_tag = self.channel_tag("skipDays")
@@ -359,9 +320,7 @@ class Feed:
         Set title for post.
 
         :param title: post title.
-        :type title: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("title", title, index=index)
 
@@ -370,9 +329,7 @@ class Feed:
         Set link to an external website, or item.
 
         :param url: url pointing to a webpage.
-        :type url: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("link", quote(url, safe="/:"), index=index)
 
@@ -381,11 +338,8 @@ class Feed:
         Set item description.
 
         :param text: description.
-        :type text: string
         :param cdata: whether or not rich html is included. Ex. ``<a>``, ``<p>``, ``<li>``, etc.
-        :type cdata: bool
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         if cdata:
             self.item_tag("description", f"<![CDATA[ {text} ]]>", index=index)
@@ -397,9 +351,7 @@ class Feed:
         Set email address of the author of the item.
 
         :param text: email address.
-        :type text: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("author", text, index=index)
 
@@ -408,14 +360,10 @@ class Feed:
         Describe a media object attatched to the item.
 
         :param url: url pointing to a mp3 file.
-        :type url: string
         :param length: file size of file in bytes.
-        :type length: int
         :param type: mime type of file (usually ``audio/mpeg``). Options ``audio/x-m4a``, ``audio/mpeg``, ``video/quicktime``, ``video/mp4``, ``video/x-m4v``, ``application/pdf``.
 
-        :type type: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
 
         """
         self.item_tag(
@@ -431,9 +379,7 @@ class Feed:
         Set guid (globally unique identifier) for an item.
 
         :param text: unique text.
-        :type text: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("guid", text, index=index)
 
@@ -442,9 +388,7 @@ class Feed:
         Set date of the post's release.
 
         :param date: Either a string of date following the `RFC 2822 specification <https://datatracker.ietf.org/doc/html/rfc2822#section-3.3>`_ exactly, or datetime object with optional tzinfo (assumes utc).
-        :type date: string or datetime object
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("pubdate", self._date_format(date), index=index)
 
@@ -454,11 +398,8 @@ class Feed:
         Set the url of the rss channel where the item originated from.
 
         :param url: url pointing to source.
-        :type url: string
         :param text: name of source.
-        :type text: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("source", text, url=quote(url, safe="/:"), index=index)
 
@@ -467,15 +408,15 @@ class Feed:
         Add a new item, using optional keyword arguments to add tags. Each parameter is calling a specific item tag function with ``item_{keyword}`` format.
 
         :param title: (optional) item title.
-        :type title: string
+        :type title: str
         :param link: (optional) item link.
-        :type link: string
+        :type link: str
         :param description: (optional) ``(text, cdada)``.
         :type description: tuple[str, bool]
         :param enclosure: (optional) (url, file_size, type).
         :type enclosure: tuple[str, int, str]
         :param guid: (optional) item guid.
-        :type guid: string
+        :type guid: str
         :param date: (optional) item date.
         :type date: str | datetime
         """

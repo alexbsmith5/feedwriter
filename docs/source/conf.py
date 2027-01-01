@@ -25,6 +25,7 @@ html_theme_options = {
 }
 
 autodoc_member_order = "bysource"
+autodoc_typehints = "description"
 autoclass_content = "init"
 
 # -- Options for HTML output -------------------------------------------------

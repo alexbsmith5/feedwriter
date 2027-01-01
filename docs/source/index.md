@@ -9,7 +9,7 @@ This library has two main classes:
 
 The `PodcastFeed` class is the child class to `Feed`, and inherits all of the functionality found in `Feed`.
 
-To get started with creating a podcast RSS feed, go to the [Podcast tags guide](Podcast_Tags.rst) page where you will find which tags are required, recommended and situational for podcast players. When you need more information about a function, you can click on the link on the [podcast tags guide](Podcast_Tags.rst) page and it will take you to the [PodcastFeed API reference](PodcastFeed.rst).
+To get started with creating a podcast RSS feed, go to the [Podcast tags guide](podcast_tags_guide.md) page where you will find which tags are required, recommended and situational for podcast players. When you need more information about a function, you can click on the link on the [podcast tags guide](podcast_tags_guide.md) page and it will take you to the [PodcastFeed API reference](PodcastFeed.rst).
 
 ## `Feed` Class
 
@@ -24,5 +24,5 @@ The `Feed` class is relatively simple, and with that only has one page (currentl
 Feed.rst
 
 PodcastFeed.rst
-Podcast_Tags.rst
+podcast_tags_guide.md
 ```

@@ -25,7 +25,6 @@ class PodcastFeed(Feed):
         Set url of rss feed. Should be a url that points to the ``.xml`` or ``.rss`` file where it is hosted.
 
         :param url: url pointing to a ``.xml`` or ``.rss`` file.
-        :type url: string
         """
         self.channel_tag(
             "atom:link",
@@ -39,7 +38,6 @@ class PodcastFeed(Feed):
         Set show artwork.
 
         :param url: url pointing to a ``.jpg`` or ``.png``.
-        :type url: string
         """
         self.channel_tag("itunes:image", href=quote(url, safe="/:"))
 
@@ -48,9 +46,7 @@ class PodcastFeed(Feed):
         Set show category.
 
         :param category: category from the `Apple Podcasts categories <https://podcasters.apple.com/support/1691-apple-podcasts-categories>`_ list.
-        :type category: string
         :param subcategory: subcategory from the `Apple Podcasts categories <https://podcasters.apple.com/support/1691-apple-podcasts-categories>`_ list.
-        :type subcategory: string
         """
         if subcategory is None:
             self.channel_tag("itunes:category", text=_escape(category))
@@ -63,7 +59,6 @@ class PodcastFeed(Feed):
         Set show as explicit or not.
 
         :param explicit: ``true`` for explicit and ``false`` for not explicit.
-        :type explicit: bool
         """
         if explicit:
             text = "true"
@@ -77,7 +72,6 @@ class PodcastFeed(Feed):
         Set guid (globally unique identifier) for show. If the uuid is not a valid UUIDv5 value, one will be generated, using the input name deterministically.
 
         :param text: UUIDv5 value or input name.
-        :type text: string
         """
         # check if text is valid uuid
         try:
@@ -91,7 +85,6 @@ class PodcastFeed(Feed):
         Set show author(s).
 
         :param text: one or multiple author names.
-        :type text: string
         """
         self.channel_tag("itunes:author", _escape(text))
 
@@ -100,7 +93,6 @@ class PodcastFeed(Feed):
         Set specific title for show on Apple Podcasts.
 
         :param text: show title.
-        :type text: string
         """
         self.channel_tag("itunes:title", _escape(text))
 
@@ -111,7 +103,6 @@ class PodcastFeed(Feed):
         If ``serial`` type is chosen, the ``<itunes:episode>`` tag must be specified for each post.
 
         :param text: contains either ``episodic`` or ``serial``.
-        :type text: string
         """
         self.channel_tag("itunes:type", text)
 
@@ -122,7 +113,6 @@ class PodcastFeed(Feed):
         Only necessary if changing url of rss feed.
 
         :param url: url pointing to new rss feed location.
-        :type url: string
         """
         self.channel_tag("itunes:new-feed-url", quote(url, safe="/:"))
 
@@ -149,7 +139,6 @@ class PodcastFeed(Feed):
         Token will be provided by Apple during the verification process.
 
         :param text: token provided by Apple.
-        :type text: string
         """
         self.channel_tag("podcast:txt", text, purpose="applepodcastsverify")
 
@@ -158,9 +147,7 @@ class PodcastFeed(Feed):
         Set a donation/funding link for the podcast.
 
         :param url: url pointing to a donation/funding website.
-        :type url: string
         :param text: text of link (recommended "Support").
-        :type text: string
         """
         self.channel_tag("podcast:funding", text, url=quote(url, safe="/:"))
 
@@ -171,9 +158,7 @@ class PodcastFeed(Feed):
         Set the length of audio, in seconds.
 
         :param seconds: number of seconds.
-        :type seconds: int
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("itunes:duration", str(seconds), index=index)
 
@@ -182,9 +167,7 @@ class PodcastFeed(Feed):
         Set image for post.
 
         :param url: url pointing to a ``.jpg`` or ``.png``.
-        :type url: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("itunes:image", index=index, href=quote(url, safe="/:"))
 
@@ -193,9 +176,7 @@ class PodcastFeed(Feed):
         Set post as explicit or not.
 
         :param explicit: ``true`` for explicit and ``false`` for not explicit.
-        :type explicit: bool
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         if explicit:
             text = "true"
@@ -208,9 +189,7 @@ class PodcastFeed(Feed):
         Set specific title for post on Apple Podcasts.
 
         :param text: post name.
-        :type text: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("itunes:title", _escape(text), index=index)
 
@@ -221,9 +200,7 @@ class PodcastFeed(Feed):
         Only required for shows of ``serial`` type.
 
         :param num: non-zero episode number.
-        :type num: int
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("itunes:episode", str(num), index=index)
 
@@ -234,9 +211,7 @@ class PodcastFeed(Feed):
         Only required for shows of ``serial`` type.
 
         :param num: non-zero season number.
-        :type num: int
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("itunes:season", str(num), index=index)
 
@@ -245,9 +220,7 @@ class PodcastFeed(Feed):
         Set episode as ``full``, ``trailer``, or ``bonus``.
 
         :param text: type of ``full``, ``trailer``, or ``bonus``.
-        :type text: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("itunes:episodeType", text, index=index)
 
@@ -258,9 +231,7 @@ class PodcastFeed(Feed):
         File must follow the `podcastindex.org json chapters format <https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/examples/chapters/jsonChapters.md>`_.
 
         :param url: url pointing to a ``.json`` file.
-        :type url: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag(
             "podcast:chapters", index=index, url=quote(url, safe="/:"), type=type
@@ -273,11 +244,8 @@ class PodcastFeed(Feed):
         File must follow the `podcastindex.org transcript format <https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/examples/transcripts/transcripts.md>`_.
 
         :param url: url pointing to a transcript file.
-        :type url: string
         :param type: mime type of file. Options ``text/plain``, ``text/html``, ``text/vtt``, ``application/json`` or ``application/x-subrip``.
-        :type type: string
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag(
             "podcast:transcript", index=index, url=quote(url, safe="/:"), type=type
@@ -290,7 +258,6 @@ class PodcastFeed(Feed):
         Only call function if trying to block episodes.
 
         :param index: (optional) index of post; defaults to last created.
-        :type index: int
         """
         self.item_tag("itunes:block", "Yes", index=index)
 
@@ -301,37 +268,37 @@ class PodcastFeed(Feed):
         Parameters can either be passed directly or with a tuple. The tuple type is used when the function takes in more than one paramater.
 
         :param title: (optional) post title.
-        :type title: string
+        :type title: str
         :param enclosure: (optional) ``(url, length, type)``.
-        :type enclosure: tuple
+        :type enclosure: tuple[str, int, str]
         :param guid: (optional) unique text.
-        :type guid: string
+        :type guid: str
         :param date: (optional) release date of post.
-        :type date: string or datetime object
+        :type date: str | datetime
         :param description: (optional) post description.
-        :type description: string
+        :type description: str
         :param duration: (optional) length of audio (in seconds).
         :type duration: int
         :param link: (optional) url of external website.
-        :type link: string
+        :type link: str
         :param image: (optional) url of image.
-        :type image: string
+        :type image: str
         :param explicit: (optional) set explicit.
         :type explicit: bool
         :param itunes_title: (optional) itunes-specific name.
-        :type itunes_title: string
+        :type itunes_title: str
         :param episode: (optional) episode number.
         :type episode: int
         :param season: (optional) season number.
         :type season: int
         :param type: (optional) episode type.
-        :type type: string
+        :type type: str
         :param chapters: (optional) ``(url, type)``.
-        :type chapters: tuple
+        :type chapters: tuple[str, str]
         :param transcript: (optional) ``(url, type)``.
-        :type transcript: tuple
+        :type transcript: tuple[str, str]
         :param block: (optional) hide post. Use empty tuple ``()``.
-        :type block: tuple
+        :type block: tuple[None]
         """
         self.new_item()
 

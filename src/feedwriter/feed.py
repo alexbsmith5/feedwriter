@@ -273,7 +273,31 @@ class Feed:
         """
         self.channel_tag("docs", quote(url, safe="/:"))
 
-    # TODO: cloud
+    def cloud(
+        self, domain: str, port: int, path: str, registerProcedure: str, protocol: str
+    ):
+        """
+        Declare a web service that supports the `RSSCloud API <https://www.rssboard.org/rsscloud-interface>`_. Allows notifications of changes
+
+        :param domain: url of web service.
+        :type domain: string
+        :param port: port of web service.
+        :type port: int
+        :param path: page of web service.
+        :type path: string
+        :param registerProcedure: name of procedure the cloud shoud call on an update.
+        :type registerProcedure: string
+        :param protocol: type of web service ("XML-RPC", "soap", or "http-post" for REST).
+        :type protocol: string
+        """
+        self.channel_tag(
+            "cloud",
+            domain=domain,
+            port=str(port),
+            path=path,
+            registerProcedure=registerProcedure,
+            protocol=protocol,
+        )
 
     def ttl(self, num: int):
         """

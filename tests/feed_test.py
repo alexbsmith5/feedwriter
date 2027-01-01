@@ -124,6 +124,25 @@ def test_new_item():  # w/ tag and/or content paramaters
             None,
         ),
         (
+            "cloud",
+            {
+                "domain": "rpc.sys.com",
+                "port": 80,
+                "path": "/RPC2",
+                "registerProcedure": "myCloud.rssPleaseNotify",
+                "protocol": "xml-rpc",
+            },
+            "./channel/cloud",
+            None,
+            {
+                "domain": "rpc.sys.com",
+                "port": "80",
+                "path": "/RPC2",
+                "registerProcedure": "myCloud.rssPleaseNotify",
+                "protocol": "xml-rpc",
+            },
+        ),
+        (
             "ttl",
             {"num": 60},
             "./channel/ttl",

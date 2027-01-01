@@ -269,11 +269,11 @@ class PodcastFeed(Feed):
         :param title: (optional) post title.
         :type title: str
         :param enclosure: (optional) ``(url, length, type)``.
-        :type enclosure: tuple
+        :type enclosure: tuple[str, int, str]
         :param guid: (optional) unique text.
         :type guid: str
         :param date: (optional) release date of post.
-        :type date: str or datetime object
+        :type date: str | datetime
         :param description: (optional) post description.
         :type description: str
         :param duration: (optional) length of audio (in seconds).
@@ -293,11 +293,11 @@ class PodcastFeed(Feed):
         :param type: (optional) episode type.
         :type type: str
         :param chapters: (optional) ``(url, type)``.
-        :type chapters: tuple
+        :type chapters: tuple[str, str]
         :param transcript: (optional) ``(url, type)``.
-        :type transcript: tuple
+        :type transcript: tuple[str, str]
         :param block: (optional) hide post. Use empty tuple ``()``.
-        :type block: tuple
+        :type block: tuple[None]
         """
         self.new_item()
 

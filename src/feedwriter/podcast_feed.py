@@ -104,6 +104,7 @@ class PodcastFeed(Feed):
 
         :param text: contains either ``episodic`` or ``serial``.
         """
+        self.channel_tag("itunes:type", text)
 
     def feed_url_new(self, url: str):
         """

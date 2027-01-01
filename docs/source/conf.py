@@ -17,10 +17,14 @@ extensions = [
 # furo
 html_title = "feedwriter"
 root_doc = "index"
+html_theme_options = {
+    "source_repository": "https://github.com/alexbsmith5/feedwriter/",
+    "source_branch": "main",
+    "source_directory": "docs/source/",
+}
 
 autodoc_member_order = "bysource"
 autoclass_content = "init"
-
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
